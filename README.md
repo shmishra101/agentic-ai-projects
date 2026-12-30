@@ -9,6 +9,7 @@ I'm building this collection as I learn. Each project will have its own folder, 
 | Project | What it does | Key ideas |
 |---|---|---|
 | [Reflex agent](01-reflex-agent/) | Investigates simulated server incidents, then restarts the service or escalates | Tool calling, agent loop |
+| [Support desk RAG](02-support-desk-rag/) | Answers questions from past support tickets and cites its sources | Embeddings, chunking, indexing, RAG |
 
 ## Related work
 
