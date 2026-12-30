@@ -6,6 +6,23 @@ A question-answering system for IT support tickets, built one step at a time in 
 question --> find similar tickets --> add them to the prompt --> answer with ticket IDs
 ```
 
+## Key ideas
+
+```
+Once:           documents --> chunking --> embedding --> index
+Each question:  question --> search the index --> prompt with the results --> answer
+```
+
+| Idea | What it means | Think of it as |
+|---|---|---|
+| **Embedding** | Turning text into a list of numbers that represents its meaning, so similar texts get similar numbers | A position on a map, where related topics are close together |
+| **Chunking** | Splitting long documents into smaller pieces, so a search can return only the relevant part | Dividing a book into sections |
+| **Indexing** | Organizing documents ahead of time so they can be searched | The index at the back of a book |
+| **Retrieval** | Finding the pieces that best match a question | Looking up the right pages |
+| **RAG** | Giving those pieces to a language model, so it answers from them instead of from memory | An open-book exam |
+
+The support tickets are short, so they are embedded whole. The chunking notebook uses a longer help guide.
+
 ## Notebooks
 
 Each notebook includes explanations and saved results from a real run, so you can read them on GitHub without running anything.
@@ -38,6 +55,17 @@ jupyter notebook
 ```
 
 Start with the first notebook, because each one builds on the ideas before it. Ticket text and questions are sent to OpenRouter, which charges a small amount for usage.
+
+## Further reading
+
+Good places to start:
+
+- **Embeddings:** [What are vector embeddings?](https://www.pinecone.io/learn/vector-embeddings/) (Pinecone)
+- **Chunking:** [Chunking strategies](https://www.pinecone.io/learn/chunking-strategies/) (Pinecone)
+- **Indexing:** [How each index works](https://developers.llamaindex.ai/python/framework/module_guides/indexing/index_guide/) (LlamaIndex)
+- **RAG:** [Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval) (LangChain), and the [original RAG paper](https://arxiv.org/abs/2005.11401)
+
+Each notebook ends with a longer list for its topic.
 
 ## Built with
 
