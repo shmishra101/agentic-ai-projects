@@ -9,5 +9,6 @@ llama-index-llms-openai-like>=0.8.0
 numpy>=2.5.4
 scikit-learn>=1.9.1
 matplotlib>=3.11.2
+pydantic>=2.14.3
 python-dotenv>=1.2.4
 notebook>=7.0
