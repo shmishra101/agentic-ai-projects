@@ -1,6 +1,6 @@
 # Support Desk RAG
 
-A question-answering system for IT support tickets, built and tested one step at a time in five notebooks. It finds relevant past tickets, then uses a language model to write an answer that cites them. This approach is called retrieval-augmented generation (RAG).
+A question-answering system for IT support tickets, built and tested one step at a time in six notebooks. It finds relevant past tickets, then uses a language model to write an answer that cites them. This approach is called retrieval-augmented generation (RAG).
 
 ```
 question --> find similar tickets --> add them to the prompt --> answer with ticket IDs
@@ -21,6 +21,7 @@ Each question:  question --> search the index --> prompt with the results --> an
 | **Retrieval** | Finding the pieces that best match a question | Looking up the right pages |
 | **RAG** | Giving those pieces to a language model, so it answers from them instead of from memory | An open-book exam |
 | **Evaluation** | Scoring the system on questions with known answers | Marking an exam with an answer key |
+| **Agentic RAG** | Letting the model choose what to look up, using tools, until it can answer | Asking a librarian who can check the catalog and go back for more |
 
 The support tickets are short, so they are embedded whole. The chunking notebook uses a longer help guide.
 
@@ -35,6 +36,7 @@ Each notebook includes explanations and saved results from a real run, so you ca
 | [3. Indexing](03_indexing.ipynb) | Comparing vector, keyword, hybrid, summary, and tree indexes |
 | [4. RAG pipeline](04_rag_pipeline.ipynb) | Answering from tickets, refusing when unsure, checking citations, and handling follow-up questions |
 | [5. Evaluation](05_evaluation.ipynb) | Scoring retrieval with precision and recall, and rating answers with a tested LLM judge |
+| [6. Agentic RAG](06_agentic_rag.ipynb) | Building an agent that chooses its own tools, and comparing it with the fixed pipeline |
 
 ## What the results show
 
@@ -43,6 +45,7 @@ Each notebook includes explanations and saved results from a real run, so you ca
 - **A valid citation doesn't prove an answer is right.** A vague follow-up question found unrelated tickets, and the answer still passed the citation check. Rewriting the question before searching fixed it.
 - **Scores need context.** Precision averaged 0.56, which looks low. But many questions have only one or two relevant tickets, so even a perfect search could average only 0.64. Recall was 0.90.
 - **Low ratings can come from the test set.** The judge rated all 15 answers as supported by the tickets, but only 8 as fully complete. In five of the other seven, the expected answer asked for advice from unrelated tickets.
+- **An agent answered more kinds of questions, at a higher cost.** On eight test questions, the agent named exactly the right tickets every time, and the fixed pipeline did so for four. The agent used 2.4 times as many tokens in the saved run, and 3.2 times in another. On ordinary problem questions, both did equally well.
 
 These are small tests with hand-picked questions. They show how the methods differ, not how well they would perform in general.
 
@@ -69,6 +72,7 @@ Good places to start:
 - **Indexing:** [How each index works](https://developers.llamaindex.ai/python/framework/module_guides/indexing/index_guide/) (LlamaIndex)
 - **RAG:** [Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval) (LangChain), and the [original RAG paper](https://arxiv.org/abs/2005.11401)
 - **Evaluation:** [Evaluation measures](https://www.pinecone.io/learn/offline-evaluation/) (Pinecone), and the [Ragas metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/)
+- **Agentic RAG:** [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic)
 
 Each notebook ends with a longer list for its topic.
 
